@@ -5,7 +5,7 @@
 
       <div class="max-w-3xl mx-auto text-center mb-16 animate-on-scroll opacity-0 transition-all duration-700">
         <h2 class="text-3xl sm:text-5xl font-bold text-text-primary tracking-tight mb-4">
-          Funkcje stworzone dla Twojego sukcesu
+          Nasze rozwiązania
         </h2>
         <p class="text-lg text-text-secondary">
           Kompleksowe narzędzia biznesowe zaprojektowane z myślą o nowoczesnych firmach

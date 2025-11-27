@@ -17,6 +17,9 @@ export default {
         'text-primary': '#111827',
         'text-secondary': '#6B7280',
       },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(circle, var(--tw-gradient-stops))',
+      },
       keyframes: {
         fadeSlideIn: {
           '0%': {
