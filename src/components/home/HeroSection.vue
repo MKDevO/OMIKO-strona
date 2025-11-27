@@ -1,5 +1,5 @@
 <template>
-  <section class="sm:px-6 lg:px-8 sm:py-12 lg:py-20 grid lg:grid-cols-2 lg:gap-12 max-w-7xl mr-auto ml-auto pt-8 pr-4 pb-8 pl-4 gap-x-8 gap-y-8 items-center">
+  <section class="sm:px-6 lg:px-8 sm:py-12 lg:py-20 grid lg:grid-cols-2 lg:gap-12 max-w-7xl mr-auto ml-auto pt-8 pr-4 pb-8 pl-4 gap-x-8 gap-y-8 items-center overflow-hidden">
     <div class="relative">
       <div class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium font-sans bg-gray-100 text-text-secondary border border-gray-300">
         <span class="inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-r from-primary to-secondary"></span>
@@ -81,44 +81,35 @@
     </div>
 
 <div class="lg:mt-0 mt-0 relative">
-      <div class="absolute -top-50 -right-10 h-64 w-64 bg-gradient-to-br from-primary/20 to-secondary/20 blur-2xl rounded-full"></div>
+      <div class="absolute left-40 bottom-30 h-64 w-64 bg-gradient-to-br from-primary/20 to-secondary/20 blur-2xl rounded-full pointer-events-none"></div>
 
-      <div class="relative mx-auto max-w-[280px] sm:max-w-[360px] md:max-w-[440px] lg:max-w-[520px] h-[480px] sm:h-[520px] lg:h-[560px]">
-        
-        <div class="sm:top-16 lg:top-40 z-10 sm:-left-4 absolute  left-0 -rotate-6">
-          <div class="sm:w-52 lg:w-46 w-44 h-72 sm:h-96 lg:h-[28rem] rounded-[22px] sm:rounded-3xl lg:rounded-[28px] flex items-center justify-center shadow-2xl shadow-indigo-50/60">
-            <div class="w-full h-full">
-                <img 
-                    :src="phone" 
-                    alt="Left Phone Screen" 
-                    class="w-full h-full object-cover" 
-                />
-            </div>
-          </div>
+      <div class="relative mx-auto max-w-[280px] sm:max-w-[400px] md:max-w-[500px] lg:max-w-[600px] h-[480px] sm:h-[520px] lg:h-[600px] overflow-visible">
+
+        <!-- Left Device: Phone (rotated left) - Smallest -->
+        <div class="absolute left-0 sm:left-2 lg:left-4 top-12 sm:top-16 lg:top-20 -rotate-6 z-0">
+          <img
+            :src="phone"
+            alt="Left Phone Screen"
+            class="w-36 sm:w-44 lg:w-52 h-64 sm:h-80 lg:h-96 object-cover rounded-[22px] sm:rounded-3xl lg:rounded-[28px]"
+          />
         </div>
 
-        <div class="-translate-x-1/2 z-10 top-40 absolute left-1/2 right-80 rotate-6">
-          <div class="sm:w-64 lg:w-[400px] w-246 h-[200px] sm:h-[450px] lg:h-[300px] rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] flex items-center justify-center ">
-            <div class="w-full h-full rounded-[20px] sm:rounded-[24px] lg:rounded-[26px]">
-                <img 
-                    :src="ipad" 
-                    alt="Center Phone Screen" 
-                    class="w-full h-full object-cover" 
-                />
-            </div>
-          </div>
+        <!-- Center Device: Tablet (front, rotated right) - Medium -->
+        <div class="absolute lg:translate-x-1/4 lg:right-0 top-8 sm:top-12 lg:top-16 rotate-6 z-20">
+          <img
+            :src="ipad"
+            alt="Center Tablet Screen"
+            class="w-48 sm:w-60 lg:w-72 h-64 sm:h-80 lg:h-96 object-cover"
+          />
         </div>
 
-        <div class="sm:top-24 lg:top-10 sm:-right-20 absolute top-20">
-          <div class="sm:w-52 lg:w-[550px] w-40 h-96 sm:h-80 lg:h-[450px] sm:rounded-3xl lg:rounded-[26px] flex items-center justify-center">
-            <div class="w-full h-full rounded-[16px] sm:rounded-[18px]">
-                <img 
-                    :src="screen" 
-                    alt="Right Phone Screen" 
-                    class="w-full h-full object-cover" 
-                />
-            </div>
-          </div>
+        <!-- Right Device: Desktop/Monitor - Largest -->
+        <div class="absolute sm:right-2  top-20 sm:top-24 lg:top-28 z-10">
+          <img
+            :src="screen"
+            alt="Right Desktop Monitor"
+            class="w-64 sm:w-80 lg:w-[450px] h-48 sm:h-60 lg:h-96 object-cover rounded-[12px] sm:rounded-[16px] lg:rounded-[20px]"
+          />
         </div>
       </div>
     </div>
