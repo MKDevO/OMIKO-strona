@@ -6,6 +6,9 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        'nav': '900px', // Custom breakpoint for header/navbar
+      },
       colors: {
         primary: '#1E40AF',
         'primary-dark': '#1E3A8A',

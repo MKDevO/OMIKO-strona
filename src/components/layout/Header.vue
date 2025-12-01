@@ -14,7 +14,7 @@
           </div>
 
           <!-- Desktop Navigation - Centered on Screen -->
-          <div class="hidden md:flex items-center space-x-8 absolute left-1/2 -translate-x-1/2">
+          <div class="hidden lg:flex items-center space-x-8 absolute left-1/2 -translate-x-1/2">
             <RouterLink
               v-for="link in navigationLinks"
               :key="link.path"
@@ -27,7 +27,7 @@
           </div>
 
           <!-- Desktop CTA Buttons -->
-          <div class="hidden md:flex items-center gap-3 z-10">
+          <div class="hidden lg:flex items-center gap-3 z-10">
             <RouterLink
               to="/contact"
               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-text-primary border border-gray-300 rounded-lg hover:bg-gray-50 hover:border-gray-400 hover:shadow-sm transition-all duration-200 ease-in-out"
@@ -45,7 +45,7 @@
           <!-- Mobile menu button -->
           <button
             @click="toggleMobileMenu"
-            class="md:hidden text-text-primary hover:text-primary transition-colors p-2 rounded-lg hover:bg-gray-50"
+            class="lg:hidden text-text-primary hover:text-primary transition-colors p-2 rounded-lg hover:bg-gray-50"
             aria-label="Toggle menu"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,7 +71,7 @@
       <!-- Mobile Menu -->
       <div
         v-if="isMobileMenuOpen"
-        class="md:hidden px-4 pb-4 pt-2 border-t border-gray-200"
+        class="lg:hidden px-4 pb-4 pt-2 border-t border-gray-200"
       >
         <div class="space-y-1">
           <RouterLink
@@ -89,16 +89,9 @@
           <RouterLink
             to="/contact"
             @click="closeMobileMenu"
-            class="block px-4 py-2.5 text-sm font-medium text-text-primary border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-center"
-          >
-            Skontaktuj się
-          </RouterLink>
-          <RouterLink
-            to="/contact"
-            @click="closeMobileMenu"
             class="block px-4 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-primary to-secondary rounded-lg hover:opacity-90 transition-opacity text-center shadow-sm"
           >
-            Rozpocznij →
+            Co możemy dla Ciebie zrobić?
           </RouterLink>
         </div>
       </div>
@@ -113,9 +106,9 @@ import { RouterLink } from 'vue-router'
 const isMobileMenuOpen = ref(false)
 
 const navigationLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'O nas', path: '/about' },
-  { name: 'Usługi', path: '/services' },
+  { name: 'Strona Główna', path: '/' },
+  { name: 'Informacje', path: '/about' },
+  { name: 'Oferta', path: '/services' },
   { name: 'Kontakt', path: '/contact' }
 ]
 

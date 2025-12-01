@@ -1,5 +1,5 @@
 <template>
-  <section class="py-16 sm:py-24">
+  <section id="solutions" class="py-16 sm:py-24">
     <div class="container mx-auto px-6">
       <div class="h-px w-full bg-gradient-to-r from-transparent via-gray-200 to-transparent mb-16"></div>
 
@@ -18,12 +18,25 @@
           :key="feature.title"
           variant="elevated"
           hoverable
-          class="animate-on-scroll opacity-0 transition-all duration-700"
+          :class="[
+            'animate-on-scroll opacity-0 transition-all duration-700 cursor-pointer',
+            feature.highlighted ? 'ring-2 ring-orange-500 bg-gradient-to-br from-orange-50 to-white' : ''
+          ]"
           :style="`animation-delay: ${0.1 * (index + 1)}s`"
+          @click="scrollToService(feature.id)"
         >
-          <div class="mb-4">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary text-white">
-              <component :is="feature.icon" />
+          <div class="mb-4 relative">
+            <span :class="[
+              'inline-flex h-12 w-12 items-center justify-center rounded-xl text-white',
+              feature.highlighted
+                ? 'bg-gradient-to-br from-orange-500 to-orange-600'
+                : 'bg-gradient-to-br from-primary to-secondary'
+            ]">
+              <component :is="feature.icon" :size="24" />
+            </span>
+            <span v-if="feature.highlighted" class="absolute -top-2 -right-2 flex h-6 w-6">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-6 w-6 bg-orange-500 items-center justify-center text-white text-xs font-bold">⭐</span>
             </span>
           </div>
           <h3 class="text-xl font-semibold text-text-primary mb-3">
@@ -32,6 +45,9 @@
           <p class="text-text-secondary">
             {{ feature.description }}
           </p>
+          <div v-if="feature.highlighted" class="mt-4 inline-block px-3 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">
+            Podstawa naszej oferty
+          </div>
         </Card>
       </div>
     </div>
@@ -40,131 +56,68 @@
 
 <script setup>
 import Card from '@/components/ui/Card.vue'
-import { h, onMounted } from 'vue'
+import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import {
+  Globe,
+  ShoppingCart,
+  Zap,
+  Box,
+  Headphones,
+  TrendingUp
+} from 'lucide-vue-next'
+
+const router = useRouter()
 
 const features = [
   {
-    title: 'Konsulting biznesowy',
-    description: 'Doradztwo strategiczne oparte na analizie danych i najlepszych praktykach branżowych',
-    icon: () => h('svg', {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: '24',
-      height: '24',
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }, [
-      h('path', { d: 'M20 7h-9' }),
-      h('path', { d: 'M14 17H5' }),
-      h('circle', { cx: '17', cy: '17', r: '3' }),
-      h('circle', { cx: '7', cy: '7', r: '3' })
-    ])
+    id: 'websites',
+    title: 'Strony Internetowe',
+    description: 'Profesjonalne strony www dostosowane do Twoich potrzeb biznesowych',
+    icon: Globe,
+    highlighted: false
   },
   {
-    title: 'Analiza rynku',
-    description: 'Szczegółowe raporty rynkowe i analiza konkurencji wspierająca decyzje biznesowe',
-    icon: () => h('svg', {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: '24',
-      height: '24',
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }, [
-      h('path', { d: 'M3 3v16a2 2 0 0 0 2 2h16' }),
-      h('path', { d: 'M18 17V9' }),
-      h('path', { d: 'M13 17V5' }),
-      h('path', { d: 'M8 17v-3' })
-    ])
+    id: 'automation',
+    title: 'Automatyzacja Procesów',
+    description: 'Usprawnienie operacji biznesowych poprzez inteligentną automatyzację',
+    icon: Zap,
+    highlighted: false
   },
   {
-    title: 'Optymalizacja procesów',
-    description: 'Usprawnienie operacji biznesowych poprzez automatyzację i lean management',
-    icon: () => h('svg', {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: '24',
-      height: '24',
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }, [
-      h('path', { d: 'M12 2v4' }),
-      h('path', { d: 'm16.2 7.8 2.9-2.9' }),
-      h('path', { d: 'M18 12h4' }),
-      h('path', { d: 'm16.2 16.2 2.9 2.9' }),
-      h('path', { d: 'M12 18v4' }),
-      h('path', { d: 'm4.9 19.1 2.9-2.9' }),
-      h('path', { d: 'M2 12h4' }),
-      h('path', { d: 'm4.9 4.9 2.9 2.9' })
-    ])
+    id: 'custom-systems',
+    title: 'Aplikacje Dedykowane',
+    description: 'Dedykowane rozwiązania IT dopasowane do Twojej specyfiki',
+    icon: Box,
+    highlighted: false
+  },
+    {
+    id: 'ecommerce',
+    title: 'Sklepy Internetowe',
+    description: 'Sklepy online z zaawansowanymi funkcjami sprzedażowymi',
+    icon: ShoppingCart,
+    highlighted: false
   },
   {
-    title: 'Szkolenia dla zespołów',
-    description: 'Programy rozwojowe dostosowane do potrzeb Twojej organizacji',
-    icon: () => h('svg', {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: '24',
-      height: '24',
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }, [
-      h('path', { d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }),
-      h('circle', { cx: '9', cy: '7', r: '4' }),
-      h('path', { d: 'M22 21v-2a4 4 0 0 0-3-3.87' }),
-      h('path', { d: 'M16 3.13a4 4 0 0 1 0 7.75' })
-    ])
+    id: 'saas-support',
+    title: 'Utrzymanie i Wsparcie',
+    description: 'Kompleksowe obsługa i hosting twoich aplikacji',
+    icon: Headphones,
+    highlighted: true
   },
   {
-    title: 'Wsparcie techniczne',
-    description: 'Pomoc w implementacji i integracji nowych rozwiązań technologicznych',
-    icon: () => h('svg', {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: '24',
-      height: '24',
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }, [
-      h('path', { d: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' })
-    ])
-  },
-  {
-    title: 'Strategia rozwoju',
-    description: 'Planowanie długoterminowe wspierające zrównoważony rozwój organizacji',
-    icon: () => h('svg', {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: '24',
-      height: '24',
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }, [
-      h('path', { d: 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z' }),
-      h('path', { d: 'm12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z' }),
-      h('path', { d: 'M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0' }),
-      h('path', { d: 'M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5' })
-    ])
+    id: 'consulting-seo',
+    title: 'Konsulting & SEO',
+    description: 'Strategia wzrostu i pozycjonowanie w wyszukiwarkach',
+    icon: TrendingUp,
+    highlighted: false
   }
 ]
+
+const scrollToService = (serviceId) => {
+  // Navigate to services page with hash
+  router.push({ path: '/services', hash: `#${serviceId}` })
+}
 
 onMounted(() => {
   const elements = document.querySelectorAll('.animate-on-scroll')

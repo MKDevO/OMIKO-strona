@@ -34,8 +34,8 @@ export const useContentStore = defineStore('content', () => {
     tagline: 'Profesjonalne rozwiązania dla Twojego biznesu',
     description: 'OMIKO to firma świadcząca kompleksowe usługi doradcze dla przedsiębiorstw. Naszym celem jest wspieranie rozwoju firm poprzez dostarczanie innowacyjnych rozwiązań.',
     email: 'kontakt@omiko.pl',
-    phone: '+48 123 456 789',
-    address: 'ul. Przykładowa 1, 00-001 Warszawa'
+    phone: '+48 608 746 748',
+    address: '-'
   })
 
   const teamMembers = ref([

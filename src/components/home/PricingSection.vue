@@ -20,7 +20,7 @@
             style="animation-delay: 0.15s"
           >
             <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-success to-success/80 text-white text-xs font-semibold shadow-lg">
-              Darmowe wdrożenie
+              Wdrożenie
             </div>
 
             <template #header>
@@ -32,10 +32,10 @@
             <div class="flex-1 text-center">
               <div class="mb-6">
                 <div class="flex items-end justify-center gap-2">
-                  <span class="text-6xl font-bold text-success">0</span>
-                  <span class="text-text-secondary mb-3 text-xl">ZŁ</span>
+                  <span class="text-6xl font-bold text-success">od 1000</span>
+                  <span class="font-bold text-text-secondary mb-3 text-xl">ZŁ</span>
                 </div>
-                <p class="text-sm text-text-secondary mt-2">Bez kosztów początkowych</p>
+                <p class="text-sm text-text-secondary mt-2">Niskie koszty początkowe</p>
               </div>
 
               <ul class="space-y-3 text-left">
@@ -43,13 +43,13 @@
                   <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg flex-shrink-0 bg-success/10 text-success">
                     <Check :size="16" />
                   </span>
-                  <span class="text-sm text-text-primary">Analiza potrzeb biznesowych</span>
+                  <span class="text-sm text-text-primary">Pełna funkcjonalność</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg flex-shrink-0 bg-success/10 text-success">
                     <Check :size="16" />
                   </span>
-                  <span class="text-sm text-text-primary">Konfiguracja systemu</span>
+                  <span class="text-sm text-text-primary">Import danych</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg flex-shrink-0 bg-success/10 text-success">
@@ -61,7 +61,7 @@
                   <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg flex-shrink-0 bg-success/10 text-success">
                     <Check :size="16" />
                   </span>
-                  <span class="text-sm text-text-primary">Integracja z istniejącymi narzędziami</span>
+                  <span class="text-sm text-text-primary">Brak limitu użytkowników</span>
                 </li>
               </ul>
             </div>
@@ -73,7 +73,7 @@
             class="flex flex-col relative animate-on-scroll opacity-0 transition-all duration-700 border-2 border-primary/20"
             style="animation-delay: 0.3s"
           >
-            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs font-semibold shadow-lg">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-3 sm:px-4 py-1 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs font-semibold shadow-lg">
               Miesięczny abonament
             </div>
 
@@ -85,9 +85,9 @@
 
             <div class="flex-1 text-center">
               <div class="mb-6">
-                <div class="flex items-end justify-center gap-2">
-                  <span class="text-6xl font-bold text-primary">200</span>
-                  <span class="text-text-secondary mb-3 text-xl">ZŁ/mies</span>
+                <div class="flex items-end justify-center sm:gap-2">
+                  <span class="text-6xl font-bold text-primary">od 100</span>
+                  <span class="font-bold text-text-secondary mb-3 text-xl">ZŁ/mies</span>
                 </div>
                 <p class="text-sm text-text-secondary mt-2">Pełne wsparcie techniczne</p>
               </div>
@@ -127,6 +127,7 @@
           <Button
             variant="primary"
             size="lg"
+            @click="$router.push('/contact')"
             class="inline-flex items-center gap-2 px-8 py-4 text-lg shadow-lg hover:shadow-xl transition-all duration-200"
           >
             <span>Umów bezpłatną konsultację</span>
